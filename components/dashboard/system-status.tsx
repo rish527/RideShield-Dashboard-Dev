@@ -1,9 +1,9 @@
 import { CheckCircle2, Wifi, Server, Cpu, User, Car, Database, Activity } from "lucide-react"
 
 const services = [
-    { label: 'Rider API', status: '24ms', icon: User, color: 'text-emerald-400', dot: 'bg-emerald-400' },
-    { label: 'Driver Feed', status: '15ms', icon: Car, color: 'text-emerald-400', dot: 'bg-emerald-400' },
-    { label: 'Backend Core', status: '8ms', icon: Database, color: 'text-emerald-400', dot: 'bg-emerald-400' },
+    { label: 'Rider App', status: '24ms', icon: User, color: 'text-emerald-400', dot: 'bg-emerald-400' },
+    { label: 'Driver App', status: '15ms', icon: Car, color: 'text-emerald-400', dot: 'bg-emerald-400' },
+    { label: 'System Integration', status: '8ms', icon: Database, color: 'text-emerald-400', dot: 'bg-emerald-400' },
     { label: 'Monitor Node', status: '12ms', icon: Activity, color: 'text-blue-400', dot: 'bg-blue-400' },
 ];
 

@@ -23,9 +23,11 @@ export async function GET() {
         const [stageRows]: any = await db.query(`
             SELECT 
                 SUM(CASE WHEN sd.stage3 = 1 THEN 1 ELSE 0 END) as emergency_count,
-                SUM(CASE WHEN (sd.stage1 = 1 OR sd.stage2 = 1) AND sd.stage3 = 0 THEN 1 ELSE 0 END) as monitoring_count
+                SUM(CASE WHEN (sd.stage1 = 1 OR sd.stage2 = 1) AND sd.stage3 = 0 THEN 1 
+                         WHEN sd.stage1 IS NULL THEN 1
+                         ELSE 0 END) as monitoring_count
             FROM rides r
-            JOIN stage_data sd ON r.rideid = sd.ride_id
+            LEFT JOIN stage_data sd ON r.rideid = sd.ride_id
             WHERE r.status IN ('accepted', 'started', 'in_progress')
         `)
 

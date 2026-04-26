@@ -21,8 +21,8 @@ export default function LoginPage() {
 
                 {/* Top Logo Area */}
                 <div className="relative z-10 flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-2xl bg-linear-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/30 transform hover:scale-105 transition-transform duration-500">
-                        <Shield className="w-5 h-5 text-white" />
+                    <div className="w-11 h-11 flex items-center justify-center transform hover:scale-105 transition-transform duration-500">
+                        <img src="/logo.png" alt="Logo" className="w-full h-full object-contain" />
                     </div>
                     <div>
                         <h1 className="text-xl font-black tracking-tight text-white leading-none mb-1">RideShield</h1>
@@ -78,8 +78,8 @@ export default function LoginPage() {
                 <div className="relative z-10 w-full max-w-[420px]">
                     {/* Logo for mobile only */}
                     <div className="flex items-center gap-3.5 mb-8 md:hidden">
-                        <div className="w-10 h-10 rounded-xl bg-linear-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white">
-                            <Shield className="w-5 h-5" />
+                        <div className="w-10 h-10 flex items-center justify-center">
+                            <img src="/logo.png" alt="Logo" className="w-full h-full object-contain" />
                         </div>
                         <span className="text-lg font-black text-white">RideShield</span>
                     </div>

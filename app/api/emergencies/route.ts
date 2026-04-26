@@ -18,10 +18,10 @@ export async function GET() {
                 sd.stage2,
                 sd.stage3
             FROM rides r
-            JOIN stage_data sd ON r.rideid = sd.ride_id
+            LEFT JOIN stage_data sd ON r.rideid = sd.ride_id
             LEFT JOIN users u ON r.userid = u.id
             LEFT JOIN drivers d ON r.driverid = d.driverid
-            WHERE sd.stage1 = 1 OR sd.stage2 = 1 OR sd.stage3 = 1
+            WHERE sd.stage1 = 1 OR sd.stage2 = 1 OR sd.stage3 = 1 OR sd.stage1 IS NULL
             ORDER BY r.requested_at DESC
         `);
 
@@ -36,7 +36,8 @@ export async function GET() {
             } else if (r.stage2 === 1) {
                 type = "Video Anomaly";
                 severity = "high";
-            } else if (r.stage1 === 1) {
+            } else {
+                // Fallback to stage 1 settings if stage data is missing or stage1===1
                 type = "Audio Threshold";
                 severity = "medium";
             }

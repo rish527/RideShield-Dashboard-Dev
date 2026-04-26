@@ -42,8 +42,8 @@ export default function LoginForm({ onLogin }: LoginFormProps) {
 
                 {/* Logo */}
                 <div className="flex flex-col items-center mb-8">
-                    <div className="relative w-14 h-14 rounded-2xl bg-linear-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-xl shadow-blue-500/30 mb-4">
-                        <Shield className="w-7 h-7 text-white" />
+                    <div className="relative w-14 h-14 flex items-center justify-center mb-4">
+                        <img src="/logo.png" alt="Logo" className="w-full h-full object-contain" />
                         <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-400 rounded-full border-2 border-[oklch(0.135_0.018_264)] shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
                     </div>
                     <h1 className="text-xl font-bold text-white tracking-tight leading-none mb-1">
@@ -68,7 +68,7 @@ export default function LoginForm({ onLogin }: LoginFormProps) {
                             <input
                                 id="email"
                                 type="email"
-                                placeholder="operator@rideshield.com"
+                                placeholder="admin@rideshield.in"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required

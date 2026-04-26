@@ -57,16 +57,14 @@ export default function ModernSidebar() {
             {/* ── LOGO ── */}
             <div className="px-6 py-8 relative">
                 <div className="flex items-center gap-4">
-                    <div className="relative w-11 h-11 rounded-2xl bg-linear-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/40 shrink-0 transform group-hover:scale-105 transition-transform duration-500">
-                        {/* Glow behind icon */}
-                        <div className="absolute inset-0 bg-blue-400 blur-xl opacity-40 animate-pulse" />
-                        <Shield className="w-5 h-5 text-white relative z-10" />
+                    <div className="relative w-11 h-11 flex items-center justify-center shrink-0 transform group-hover:scale-105 transition-transform duration-500">
+                        <img src="/logo.png" alt="Logo" className="w-full h-full object-contain relative z-10" />
                         {/* Status dot */}
-                        <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-400 rounded-full border-[3px] border-white dark:border-[oklch(0.105_0.018_264)] shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+                        {/* <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-400 rounded-full border-[3px] border-white dark:border-[oklch(0.105_0.018_264)] shadow-[0_0_10px_rgba(52,211,153,0.8)]" /> */}
                     </div>
                     <div>
                         <h1 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none mb-1">RideShield</h1>
-                        <p className="text-[10px] mono text-blue-600 dark:text-blue-400 font-bold tracking-[0.2em] uppercase">Ops Center</p>
+                        <p className="text-[10px] mono text-blue-600 dark:text-blue-400 font-bold tracking-[0.2em] uppercase">Monitoring Center</p>
                     </div>
                 </div>
             </div>

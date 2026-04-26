@@ -31,25 +31,32 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
 
 export function FleetActivityChart() {
     const [activeRange, setActiveRange] = React.useState('Today');
-    const [data, setData] = React.useState([
-        { name: '15:20', val: 24 }, { name: '15:22', val: 31 }, { name: '15:24', val: 45 },
-        { name: '15:26', val: 38 }, { name: '15:28', val: 56 }, { name: '15:30', val: 42 },
-        { name: '15:32', val: 49 }, { name: '15:34', val: 33 }, { name: '15:36', val: 29 },
-        { name: '15:38', val: 41 }, { name: '15:40', val: 52 }, { name: '15:42', val: 61 },
-        { name: '15:44', val: 47 }, { name: '15:46', val: 35 }, { name: '15:48', val: 42 },
-    ]);
+    const [data, setData] = React.useState<{ name: string; val: number }[]>([]);
 
     React.useEffect(() => {
-        const interval = setInterval(() => {
-            setData((prevData) => {
-                const nextData = [...prevData.slice(1)];
-                const now = new Date();
-                const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                const newVal = Math.floor(Math.random() * 35) + 20; // 20 - 55
-                nextData.push({ name: timeStr, val: newVal });
-                return nextData;
-            });
-        }, 2000);
+        const fetchActiveRides = async () => {
+            try {
+                const res = await fetch("/api/dashboard/stats");
+                if (res.ok) {
+                    const stats = await res.json();
+                    const now = new Date();
+                    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    setData((prevData) => {
+                        const nextData = [...prevData];
+                        if (nextData.length >= 20) {
+                            nextData.shift();
+                        }
+                        nextData.push({ name: timeStr, val: stats.activeRides });
+                        return nextData;
+                    });
+                }
+            } catch (err) {
+                console.error("Failed to fetch active rides for chart", err);
+            }
+        };
+
+        fetchActiveRides();
+        const interval = setInterval(fetchActiveRides, 3000);
         return () => clearInterval(interval);
     }, []);
 
@@ -120,8 +127,8 @@ export function FleetActivityChart() {
                             stroke="#3b82f6"
                             strokeWidth={2.5}
                             fill="url(#areaGradient)"
-                            dot={false}
-                            activeDot={{ r: 4, fill: '#3b82f6', stroke: 'oklch(0.135 0.018 264)', strokeWidth: 2 }}
+                            dot={{ r: 3, fill: '#3b82f6', stroke: 'white', strokeWidth: 1 }}
+                            activeDot={{ r: 5, fill: '#3b82f6', stroke: 'oklch(0.135 0.018 264)', strokeWidth: 2 }}
                         />
                     </AreaChart>
                 </ResponsiveContainer>

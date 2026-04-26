@@ -40,9 +40,15 @@ export async function GET() {
         const activeRides = rows.map((r: any) => {
             // Determine stage from flags
             let currentStage = 0;
-            if (r.stage3) currentStage = 3;
-            else if (r.stage2) currentStage = 2;
-            else if (r.stage1) currentStage = 1;
+            if (r.stage1 === null) {
+                currentStage = 1;
+            } else if (r.stage3) {
+                currentStage = 3;
+            } else if (r.stage2) {
+                currentStage = 2;
+            } else if (r.stage1) {
+                currentStage = 1;
+            }
 
             // console.log(r);
 

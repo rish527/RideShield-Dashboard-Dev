@@ -57,9 +57,15 @@ export async function GET(
 
         // Determine stage
         let currentStage = 0;
-        if (r.stage3) currentStage = 3;
-        else if (r.stage2) currentStage = 2;
-        else if (r.stage1) currentStage = 1;
+        if (r.stage1 === null) {
+            currentStage = 1;
+        } else if (r.stage3) {
+            currentStage = 3;
+        } else if (r.stage2) {
+            currentStage = 2;
+        } else if (r.stage1) {
+            currentStage = 1;
+        }
 
         // Determine status string
         let status = "Normal"
