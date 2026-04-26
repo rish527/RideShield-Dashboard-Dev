@@ -43,7 +43,7 @@ export function ModernMonitorConsoleGoogle({ ride }: MonitorConsoleProps) {
         showAudio,
         showVideo,
         showEmergency
-    } = useMonitorStream(ride.stage)
+    } = useMonitorStream(ride.id, ride.stage)
 
     // --- Driver Location Polling ---
     const [driverLocation, setDriverLocation] = useState<{ lat: number, lng: number } | undefined>(undefined)
