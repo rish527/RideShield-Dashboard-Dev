@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 
-const AUDIO_SERVER = "ws://76.13.243.16:8765"
+const AUDIO_SERVER = "wss://ridesheild.chiragsingh.online/audio/"
 
 export function useAudioStream() {
     const [isConnectedAudio, setIsConnectedAudio] = useState(false)

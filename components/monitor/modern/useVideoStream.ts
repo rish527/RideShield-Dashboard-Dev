@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 
-const VIDEO_SERVER = "ws:/76.13.243.16:5656"
+const VIDEO_SERVER = "wss://ridesheild.chiragsingh.online/video/"
 
 export function useVideoStream() {
     const [isConnectedVideo, setIsConnectedVideo] = useState(false)
