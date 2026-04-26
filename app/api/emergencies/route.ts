@@ -33,11 +33,10 @@ export async function GET() {
             if (r.stage3 === 1) {
                 type = "SOS Triggered";
                 severity = "critical";
-            } else if (r.stage2 === 1) {
+            } else if (r.stage2 === 1 || r.stage1 === null) {
                 type = "Video Anomaly";
                 severity = "high";
             } else {
-                // Fallback to stage 1 settings if stage data is missing or stage1===1
                 type = "Audio Threshold";
                 severity = "medium";
             }
